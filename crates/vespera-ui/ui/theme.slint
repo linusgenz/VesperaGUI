@@ -1,0 +1,68 @@
+import { Palette } from "palette.slint";
+
+export enum AccentColor {
+    blue, green, yellow, orange, red, purple, brown
+}
+
+export global Theme {
+    in-out property <bool> dark-mode: false;
+    in-out property <AccentColor> accent-color: AccentColor.blue;
+
+    out property <color> accent:
+        accent-color == AccentColor.blue   ? (dark-mode ? Palette.blue-3   : Palette.blue-4)   :
+        accent-color == AccentColor.green  ? (dark-mode ? Palette.green-3  : Palette.green-4)  :
+        accent-color == AccentColor.yellow ? (dark-mode ? Palette.yellow-3 : Palette.yellow-4) :
+        accent-color == AccentColor.orange ? (dark-mode ? Palette.orange-3 : Palette.orange-4) :
+        accent-color == AccentColor.red    ? (dark-mode ? Palette.red-3    : Palette.red-4)    :
+        accent-color == AccentColor.purple ? (dark-mode ? Palette.purple-3 : Palette.purple-4) :
+                                              (dark-mode ? Palette.brown-3  : Palette.brown-4);
+
+    out property <color> accent-hover:
+        accent-color == AccentColor.blue   ? (dark-mode ? Palette.blue-2   : Palette.blue-3)   :
+        accent-color == AccentColor.green  ? (dark-mode ? Palette.green-2  : Palette.green-3)  :
+        accent-color == AccentColor.yellow ? (dark-mode ? Palette.yellow-2 : Palette.yellow-3) :
+        accent-color == AccentColor.orange ? (dark-mode ? Palette.orange-2 : Palette.orange-3) :
+        accent-color == AccentColor.red    ? (dark-mode ? Palette.red-2    : Palette.red-3)    :
+        accent-color == AccentColor.purple ? (dark-mode ? Palette.purple-2 : Palette.purple-3) :
+                                              (dark-mode ? Palette.brown-2  : Palette.brown-3);
+
+    out property <color> accent-active:
+        accent-color == AccentColor.blue   ? (dark-mode ? Palette.blue-4   : Palette.blue-5)   :
+        accent-color == AccentColor.green  ? (dark-mode ? Palette.green-4  : Palette.green-5)  :
+        accent-color == AccentColor.yellow ? (dark-mode ? Palette.yellow-4 : Palette.yellow-5) :
+        accent-color == AccentColor.orange ? (dark-mode ? Palette.orange-4 : Palette.orange-5) :
+        accent-color == AccentColor.red    ? (dark-mode ? Palette.red-4    : Palette.red-5)    :
+        accent-color == AccentColor.purple ? (dark-mode ? Palette.purple-4 : Palette.purple-5) :
+                                              (dark-mode ? Palette.brown-4  : Palette.brown-5);
+
+
+    out property <color> on-accent:
+        accent-color == AccentColor.yellow ? Palette.dark-5 : Palette.light-1;
+
+    out property <color> background:      dark-mode ? Palette.dark-4  : Palette.light-1;
+    out property <color> surface:         dark-mode ? Palette.dark-3  : Palette.light-2;
+    out property <color> surface-raised:  dark-mode ? Palette.dark-2  : Palette.light-1;
+    out property <color> overlay:         dark-mode ? Palette.dark-2  : Palette.light-3;
+
+    out property <color> border:          dark-mode ? Palette.dark-2  : Palette.light-3;
+    out property <color> border-focused:  accent;
+
+    out property <color> text-primary:    dark-mode ? Palette.light-1 : Palette.dark-5;
+    out property <color> text-secondary:  dark-mode ? Palette.light-4 : Palette.dark-1;
+    out property <color> text-disabled:   dark-mode ? Palette.dark-1  : Palette.light-4;
+    out property <color> text-on-accent:  on-accent;
+
+    out property <color> success:         dark-mode ? Palette.green-3 : Palette.green-5;
+    out property <color> warning:         dark-mode ? Palette.yellow-3: Palette.yellow-5;
+    out property <color> error:           dark-mode ? Palette.red-2   : Palette.red-4;
+    out property <color> info:            accent;
+
+    out property <color> shadow:          Palette.dark-5.transparentize(0.8);
+
+    out property <length> radius-large:   14px;
+    out property <length> radius-medium:  10px;
+    out property <length> radius-small:   6px;
+    out property <length> spacing-large:  20px;
+    out property <length> spacing-medium: 12px;
+    out property <length> spacing-small:  6px;
+}

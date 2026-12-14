@@ -1,0 +1,29 @@
+import { Theme, AccentColor } from "@vespera-ui/ui/theme.slint";
+import { NavSidebar } from "@vespera-ui/ui/components.slint";
+import { DisplayPage } from "pages/display-page.slint";
+
+export { Theme }
+
+export component AppWindow inherits Window {
+    title: "Settings";
+    preferred-width: 900px;
+    preferred-height: 600px;
+    background: Theme.background;
+
+    callback dark-mode-changed(bool);
+    callback accent-color-changed(AccentColor);
+
+    HorizontalLayout {
+        NavSidebar {
+            items: ["Display & Theming", "Input Devices", "Date & Time", "About This OS"];
+        }
+
+        Rectangle {
+            horizontal-stretch: 1;
+            DisplayPage {
+                dark-mode-toggled(v) => { root.dark-mode-changed(v); }
+                accent-selected(c) => { root.accent-color-changed(c); }
+            }
+        }
+    }
+}

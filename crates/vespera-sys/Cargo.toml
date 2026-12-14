@@ -1,0 +1,13 @@
+[package]
+name = "vespera-sys"
+version = "0.1.0"
+edition.workspace = true
+links = "vesp"
+
+[features]
+default = ["wayland", "egl"]
+wayland = []
+egl = ["wayland"]
+
+[build-dependencies]
+bindgen = "0.72"

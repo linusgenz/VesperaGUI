@@ -1,0 +1,16 @@
+[package]
+name = "hello-vespera"
+version = "0.1.0"
+edition.workspace = true
+
+[[bin]]
+name = "hello-vespera"
+path = "src/main.rs"
+
+[dependencies]
+slint.workspace = true
+vespera-slint.workspace = true
+vespera-ui.workspace = true
+
+[build-dependencies]
+vespera-build.workspace = true

@@ -1,0 +1,41 @@
+import { Palette } from "../palette.slint";
+import { AccentColor } from "../theme.slint";
+
+component Swatch inherits Rectangle {
+    in property <color> swatch-color;
+    in property <bool> selected: false;
+    callback clicked();
+
+    width: 28px;
+    height: 28px;
+    border-radius: self.height / 2;
+    background: swatch-color;
+    border-width: selected ? 3px : 0px;
+    border-color: Palette.light-1;
+    animate border-width { duration: 100ms; }
+
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+}
+
+// Stateless: the caller owns the selection, this just renders + reports
+// intent. That keeps it reusable wherever an accent picker is needed,
+// without hard-wiring it to the Theme global.
+export component AccentPicker inherits HorizontalLayout {
+    in property <AccentColor> current: AccentColor.blue;
+    callback selected(AccentColor);
+
+    spacing: 10px;
+
+    // A fixed shade-tier (4) per hue, independent of dark/light mode —
+    // the swatch should look the same regardless of which mode you're
+    // currently in, the same way GNOME's own accent picker does it.
+    Swatch { swatch-color: Palette.blue-4;   selected: current == AccentColor.blue;   clicked => { root.selected(AccentColor.blue); } }
+    Swatch { swatch-color: Palette.green-4;  selected: current == AccentColor.green;  clicked => { root.selected(AccentColor.green); } }
+    Swatch { swatch-color: Palette.yellow-4; selected: current == AccentColor.yellow; clicked => { root.selected(AccentColor.yellow); } }
+    Swatch { swatch-color: Palette.orange-4; selected: current == AccentColor.orange; clicked => { root.selected(AccentColor.orange); } }
+    Swatch { swatch-color: Palette.red-4;    selected: current == AccentColor.red;    clicked => { root.selected(AccentColor.red); } }
+    Swatch { swatch-color: Palette.purple-4; selected: current == AccentColor.purple; clicked => { root.selected(AccentColor.purple); } }
+    Swatch { swatch-color: Palette.brown-4;  selected: current == AccentColor.brown;  clicked => { root.selected(AccentColor.brown); } }
+}

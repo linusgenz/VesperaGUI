@@ -1,0 +1,229 @@
+import { Button, VerticalBox, HorizontalBox } from "std-widgets.slint";
+import { Theme } from "@vespera-ui/theme.slint";
+
+    export component AppWindow inherits Window {
+        width: 640px;
+        height: 480px;
+        background: Theme.background;
+        title: "Vespera Dateimanager";
+
+        // Properties zur Kommunikation mit dem Rust-Code
+        in-out property <string> active-directory: "/home/user";
+        in-out property <string> status-text: "Ready";
+        callback open-terminal-clicked();
+
+        VerticalLayout {
+            spacing: 0;
+            padding: 0;
+
+            // --- Adwaita Headerbar ---
+            Rectangle {
+                background: #ffffff;
+                height: 46px;
+                border-color: #e0e0e0;
+                border-width: 1px;
+
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 8px;
+                    alignment: start;
+
+                    // Ein simpler, minimalistischer Header-Titel
+                    Text {
+                        text: "📁 DatDateimanager";
+                        font-size: 15px;
+                        font-weight: 700; // 700 entspricht bold
+                        color: #2e3436;
+                        vertical-alignment: TextVerticalAlignment.center;
+                    }
+
+                    // Spacer, um nachfolgende Buttons nach rechts zu schieben
+                    Rectangle {}
+
+                    // Suchfeld-Attrappe im Header
+                    Rectangle {
+                        background: #f1f1f1;
+                        border-radius: 6px;
+                        width: 180px;
+                        height: 28px;
+                        // FIX: vertical-alignment von Rectangle entfernt, da Layouts dies regeln
+
+                        Text {
+                            text: "🔍 Suchen...";
+                            color: #888888;
+                            font-size: 12px;
+                            x: 8px;
+                            vertical-alignment: TextVerticalAlignment.center;
+                        }
+                    }
+                }
+            }
+
+            // --- Hauptbereich (Zweigeteilt: Sidebar + Content) ---
+            HorizontalLayout {
+                spacing: 0;
+
+                // --- Sidebar (Links) ---
+                Rectangle {
+                    width: 180px;
+                    background: #ebebeb;
+                    border-color: #e0e0e0;
+                    border-width: 1px;
+
+                    VerticalLayout {
+                        padding: 12px;
+                        spacing: 8px;
+                        alignment: start;
+
+                        Text {
+                            text: "ORT";
+                            font-size: 10px;
+                            font-weight: 700; // 700 entspricht bold
+                            color: #777777;
+                        }
+
+                        // Menüelemente
+                        Rectangle {
+                            background: #3584e4; // Blau markiert (aktiv)
+                            border-radius: 6px;
+                            height: 32px;
+                            Text {
+                                text: "🏠 Persönlicher Ordner";
+                                color: #ffffff;
+                                font-size: 13px;
+                                x: 8px;
+                                vertical-alignment: TextVerticalAlignment.center;
+                            }
+                        }
+                        Rectangle {
+                            background: transparent;
+                            height: 32px;
+                            Text {
+                                text: "💾 Dateisystem";
+                                color: #2e3436;
+                                font-size: 13px;
+                                x: 8px;
+                                vertical-alignment: TextVerticalAlignment.center;
+                            }
+                        }
+                        Rectangle {
+                            background: transparent;
+                            height: 32px;
+                            Text {
+                                text: "🗑️ Papierkorb";
+                                color: #2e3436;
+                                font-size: 13px;
+                                x: 8px;
+                                vertical-alignment: TextVerticalAlignment.center;
+                            }
+                        }
+                    }
+                }
+
+                // --- Contentbereich (Rechts) ---
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 16px;
+
+                    // Aktueller Pfad (Breadcrumb-Leiste)
+                    HorizontalLayout {
+                        spacing: 6px;
+                        alignment: start;
+                        Text {
+                            text: "Pfad:";
+                            font-weight: 700; // 700 entspricht bold
+                            color: #888888;
+                        }
+                        Text {
+                            text: root.active-directory;
+                            color: #2e3436;
+                        }
+                    }
+
+                    // Die File-View (Als minimalistisches Grid / Cards)
+                    HorizontalLayout {
+                        spacing: 16px;
+                        alignment: start;
+
+                        // Ordner 1 Card
+                        Rectangle {
+                            width: 100px;
+                            height: 100px;
+                            background: #ffffff;
+                            border-radius: 8px;
+                            border-color: #e0e0e0;
+                            border-width: 1px;
+
+                            VerticalLayout {
+                                alignment: start; // Standardwert geändert
+                                spacing: 4px;
+                                Rectangle { height: 10px; } // Kleiner Spacer oben
+                                Text { text: "📁"; font-size: 32px; horizontal-alignment: TextHorizontalAlignment.center; }
+                                Text { text: "Dokumente"; font-size: 11px; color: #2e3436; horizontal-alignment: TextHorizontalAlignment.center; }
+                            }
+                        }
+
+                        // Ordner 2 Card
+                        Rectangle {
+                            width: 100px;
+                            height: 100px;
+                            background: #ffffff;
+                            border-radius: 8px;
+                            border-color: #e0e0e0;
+                            border-width: 1px;
+
+                            VerticalLayout {
+                                alignment: start;
+                                spacing: 4px;
+                                Rectangle { height: 10px; }
+                                Text { text: "📁"; font-size: 32px; horizontal-alignment: TextHorizontalAlignment.center; }
+                                Text { text: "Bilder"; font-size: 11px; color: #2e3436; horizontal-alignment: TextHorizontalAlignment.center; }
+                            }
+                        }
+
+                        // Datei Card
+                        Rectangle {
+                            width: 100px;
+                            height: 100px;
+                            background: #ffffff;
+                            border-radius: 8px;
+                            border-color: #e0e0e0;
+                            border-width: 1px;
+
+                            VerticalLayout {
+                                alignment: start;
+                                spacing: 4px;
+                                Rectangle { height: 10px; }
+                                Text { text: "📄"; font-size: 32px; horizontal-alignment: TextHorizontalAlignment.center; }
+                                Text { text: "Notizen.txt"; font-size: 11px; color: #2e3436; horizontal-alignment: TextHorizontalAlignment.center; }
+                            }
+                        }
+                    }
+
+                    Rectangle {} // Expander, um den Content nach oben zu drücken
+
+                    // Footer-Aktionen
+                    HorizontalLayout {
+                        spacing: 12px;
+                        alignment: end;
+
+                        Text {
+                            text: root.status-text;
+                            color: #666666;
+                            font-size: 12px;
+                            vertical-alignment: TextVerticalAlignment.center;
+                        }
+
+                        Rectangle {} // Spacer
+
+                        // Terminal-Button im Adwaita Design
+                        Button {
+                            text: "💻 Terminal öffnen";
+                            clicked => { root.open-terminal-clicked(); }
+                        }
+                    }
+                }
+            }
+        }
+    }

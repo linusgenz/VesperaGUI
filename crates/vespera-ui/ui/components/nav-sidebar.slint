@@ -1,0 +1,44 @@
+import { Theme } from "../theme.slint";
+import { SidebarItem } from "sidebar-item.slint";
+
+export component NavSidebar inherits Rectangle {
+    in property <string> title: "Settings";
+    in property <[string]> items: [];
+    in-out property <int> current-index: 0;
+    callback selected(int);
+
+    width: 240px;
+    background: Theme.background;
+
+    VerticalLayout {
+        padding: Theme.spacing-medium;
+        spacing: Theme.spacing-small;
+
+        Text {
+            text: root.title;
+            color: Theme.text-primary;
+            font-size: 18px;
+            font-weight: 700;
+            height: 32px;
+            vertical-alignment: center;
+        }
+
+        for entry[i] in root.items : SidebarItem {
+            text: entry;
+            selected: i == root.current-index;
+            clicked => {
+                root.current-index = i;
+                root.selected(i);
+            }
+        }
+    }
+
+    // Slint's Rectangle only takes one uniform border-width, so a
+    // single-side divider is just a 1px rectangle pinned to the edge.
+    Rectangle {
+        x: parent.width - 1px;
+        width: 1px;
+        height: 100%;
+        background: Theme.border;
+    }
+}

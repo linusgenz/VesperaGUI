@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vespera-sys",
+    "crates/vespera-build",
+    "crates/vespera-slint",
+    "crates/vespera-ui",
+    "apps/hello-vespera",
+]
+
+[workspace.package]
+edition = "2024"
+
+[workspace.dependencies]
+slint = { version = "1.17.0", default-features = false, features = ["renderer-femtovg", "std", "compat-1-2", "unstable-fontique-010"] }
+slint-build = "1.17.0"
+vespera-sys = { path = "crates/vespera-sys" }
+vespera-build = { path = "crates/vespera-build" }
+vespera-slint = { path = "crates/vespera-slint" }
+vespera-ui = { path = "crates/vespera-ui" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Fast dev-to-QEMU profile: stripped & compact enough for the disk image,
+# while compiling much faster than full LTO.
+[profile.vespera-dev]
+inherits = "release"
+opt-level = 2
+lto = "thin"
+codegen-units = 16
+strip = "debuginfo"

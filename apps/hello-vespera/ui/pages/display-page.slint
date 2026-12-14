@@ -1,0 +1,57 @@
+import { Theme, AccentColor } from "@vespera-ui/ui/theme.slint";
+import { SettingsCard, SettingsRow, Divider, ToggleSwitch, AccentPicker } from "@vespera-ui/ui/components.slint";
+
+export component DisplayPage inherits Rectangle {
+    callback dark-mode-toggled(bool);
+    callback accent-selected(AccentColor);
+
+    VerticalLayout {
+        padding: Theme.spacing-large;
+        spacing: Theme.spacing-large;
+        alignment: start;
+
+        VerticalLayout {
+            spacing: Theme.spacing-small;
+            Text { text: "Background"; color: Theme.text-secondary; font-size: 13px; }
+            SettingsCard {
+                SettingsRow {
+                    title: "Wallpaper";
+                    subtitle: "/usr/share/wallpapers/default.png";
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: Theme.spacing-small;
+            Text { text: "Appearance"; color: Theme.text-secondary; font-size: 13px; }
+            SettingsCard {
+                SettingsRow {
+                    title: "Dark Style";
+                    ToggleSwitch {
+                        checked: Theme.dark-mode;
+                        toggled(v) => { root.dark-mode-toggled(v); }
+                    }
+                }
+                Divider {}
+                SettingsRow {
+                    title: "Accent Color";
+                    AccentPicker {
+                        current: Theme.accent-color;
+                        selected(c) => { root.accent-selected(c); }
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            spacing: Theme.spacing-small;
+            Text { text: "Resolution"; color: Theme.text-secondary; font-size: 13px; }
+            SettingsCard {
+                SettingsRow {
+                    title: "Screen Resolution";
+                    subtitle: "1920x1080 @ 60 Hz";
+                }
+            }
+        }
+    }
+}

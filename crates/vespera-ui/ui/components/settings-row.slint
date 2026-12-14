@@ -1,0 +1,25 @@
+import { Theme } from "../theme.slint";
+
+export component SettingsRow inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> subtitle;
+
+    padding: Theme.spacing-medium;
+    spacing: Theme.spacing-medium;
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        Text { text: root.title; color: Theme.text-primary; font-weight: 600; }
+        if root.subtitle != "" : Text {
+            text: root.subtitle;
+            color: Theme.text-secondary;
+            font-size: 12px;
+        }
+    }
+
+    Rectangle { horizontal-stretch: 1; }
+
+    // Trailing control(s) — a ToggleSwitch, AccentPicker, chevron, etc.
+    @children
+}

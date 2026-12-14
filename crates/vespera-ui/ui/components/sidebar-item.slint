@@ -1,0 +1,26 @@
+import { Theme } from "../theme.slint";
+
+export component SidebarItem inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected: false;
+    callback clicked();
+
+    height: 40px;
+    border-radius: Theme.radius-medium;
+    background: selected ? Theme.accent : (ta.has-hover ? Theme.overlay : transparent);
+    animate background { duration: 120ms; }
+
+    ta := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    Text {
+        x: Theme.spacing-medium;
+        width: parent.width - 2 * Theme.spacing-medium;
+        vertical-alignment: center;
+        overflow: elide;
+        text: root.text;
+        color: selected ? Theme.on-accent : Theme.text-primary;
+        font-weight: selected ? 600 : 400;
+    }
+}
